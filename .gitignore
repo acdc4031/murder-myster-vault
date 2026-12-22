@@ -1,0 +1,5 @@
+spoiler_terms.txt
+__pycache__/
+tools/fonts/node_modules/
+src/img/_raw/
+.DS_Store

@@ -1,0 +1,3 @@
+# Preview mode: indexing is off. Set site.allow_indexing to true in site.config.json on launch day.
+User-agent: *
+Disallow: /

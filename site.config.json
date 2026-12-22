@@ -1,0 +1,41 @@
+{
+  "_readme": "This is the one file you edit for checkout links, form endpoints, prices and the Frostbrook switch. After editing, run: python3 build.py (or let Cloudflare Pages run it on every push, see README.md). Every value that starts with https://REPLACE is a placeholder.",
+
+  "site": {
+    "name": "Murder Mystery Vault",
+    "url": "https://murdermysteryvault.com",
+    "email": "hello@murdermysteryvault.com",
+    "allow_indexing": false,
+    "_allow_indexing_note": "Keep false for previews. Set to true on launch day so robots.txt and meta robots stop blocking search engines."
+  },
+
+  "prices": {
+    "currency": "USD",
+    "single": 29,
+    "bundle": 49
+  },
+
+  "checkout": {
+    "provider": "Paddle",
+    "crimson_gala": "https://REPLACE-WITH-PADDLE-CHECKOUT-LINK/blood-at-the-crimson-gala",
+    "frostbrook": "https://REPLACE-WITH-PADDLE-CHECKOUT-LINK/silent-night-at-frostbrook-lodge",
+    "bundle": "https://REPLACE-WITH-PADDLE-CHECKOUT-LINK/two-guide-bundle"
+  },
+
+  "frostbrook_status": "coming_soon",
+  "_frostbrook_status_note": "coming_soon shows a notify form instead of a buy button, hides the Product offer data, and says 'built for 9 to 12'. buy shows the checkout button and says 'tested with 9 to 12'. Only switch to buy after the hosted playtest.",
+
+  "forms": {
+    "sample_action": "https://REPLACE-WITH-EMAIL-TOOL-FORM-ENDPOINT/free-sample",
+    "notify_action": "https://REPLACE-WITH-EMAIL-TOOL-FORM-ENDPOINT/frostbrook-notify",
+    "thanks_url": "/thanks/"
+  },
+
+  "analytics": {
+    "cloudflare_web_analytics_token": ""
+  },
+
+  "launch": {
+    "sample_character": "Duchess Odalys Marchetti"
+  }
+}
