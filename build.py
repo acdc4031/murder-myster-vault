@@ -117,7 +117,8 @@ def product_card(key, headline_tag="h3"):
     d = PRODUCTS[key]
     soon = key == "frost" and not FROST_BUY
     price_html = ('<span class="badge badge--soon">Coming soon</span>' if soon else f'<span class="price">{SINGLE}</span>')
-    cta = "See the guide" if soon else "See the guide"
+    cta_html = (f'<a class="btn" href="{d["path"]}">See the guide</a>' if soon
+                else buy_btn(key, "Get my kit", block=False))
     alt = f"Placeholder cover art for {d['name']}"
     metas = "".join(f"<li>{m}</li>" for m in d["meta"])
     return f"""<article class="card product-card {d['theme']}">
@@ -126,7 +127,7 @@ def product_card(key, headline_tag="h3"):
     <{headline_tag}><a href="{d['path']}">{d['name']}</a></{headline_tag}>
     <p>{d['tag']}</p>
     <ul class="meta">{metas}<li>Digital PDF kit</li></ul>
-    <div class="price-row">{price_html}<a class="btn" href="{d['path']}">{cta}</a></div>
+    <div class="price-row">{price_html}{cta_html}</div>
   </div>
 </article>"""
 
@@ -163,9 +164,10 @@ def tokens(extra=None):
         "sample_form": sample_form(), "notify_form": notify_form("nf2"),
         "frost_tested": "Tested with" if FROST_BUY else "Built for",
         "frost_price_or_soon": SINGLE if FROST_BUY else "Coming soon",
+        "frost_price_block": f'<span class="price">{SINGLE}</span>' if FROST_BUY else "",
         "frost_badge": "" if FROST_BUY else '<span class="badge badge--soon">Coming soon</span>',
-        "frost_notice": "" if FROST_BUY else ('<p class="notice"><strong>Coming soon.</strong> The kit is written. '
-                                              'We are finishing a hosted playtest before it goes on sale. Leave your email and we will tell you the day it opens.</p>'),
+        "frost_notice": "" if FROST_BUY else ('<p class="notice">The kit is written. We are finishing a hosted playtest before it goes on sale. '
+                                              'Leave your email and we will tell you the day it opens.</p>'),
         "frost_sheet_note": "",
         "year": str(datetime.date.today().year),
     }
@@ -218,12 +220,18 @@ JS_V = asset_hash("js/main.js")
 
 def header(path):
     items = []
+    product_paths = (PRODUCTS["frost"]["path"], PRODUCTS["gala"]["path"])
     for href, label, cta in NAV:
-        cur = ' aria-current="page"' if (path == href or (href != "/" and path.startswith(href))) else ""
+        cur_ok = path == href or (href != "/" and path.startswith(href)) or (href == "/shop/" and path in product_paths)
+        cur = ' aria-current="page"' if cur_ok else ""
         cls = ' class="nav-cta"' if cta else ""
         items.append(f'<li{cls}><a href="{href}"{cur}>{label}</a></li>')
+    burger = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" '
+              'stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>')
     return (f'<header class="site-header"><div class="wrap"><a class="brand" href="/">{BRAND_SVG}<span>Murder Mystery Vault</span></a>'
-            f'<nav aria-label="Main"><ul class="nav">{"".join(items)}</ul></nav></div></header>')
+            f'<a class="nav-shop" href="/shop/">Shop</a>'
+            f'<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">{burger}</button>'
+            f'<nav id="site-nav" aria-label="Main"><ul class="nav">{"".join(items)}</ul></nav></div></header>')
 
 
 def footer():
